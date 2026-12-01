@@ -2,11 +2,12 @@ name: Pages
 
 # Deploys the download page to GitHub Pages. The page itself is built elsewhere and arrives,
 # ready to serve, on the pages branch, which then starts this workflow. This adds stats.json with
-# the download count across all releases and deploys. Runs again every few hours, so stats.json
-# stays close to the live count the page also asks for.
+# the download count across all releases and deploys. Runs again every half hour: GitHub delays
+# and drops scheduled runs (a 3-hourly schedule went 6 to 13 hours between runs), so a short
+# interval keeps stats.json close to the live count the page also asks for.
 on:
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 
 permissions:
